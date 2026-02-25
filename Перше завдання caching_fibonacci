@@ -1,0 +1,28 @@
+# створення функції def caching_fibonacci()
+def caching_fibonacci():
+
+    # словник для зберігання обчислень
+    cache = {}
+
+    def fibonacci(n):
+        # перевірка базових випадків
+        if n <= 0:
+            return 0
+        elif n == 1:
+            return 1
+        # якщо число вже є в кеші то повертаєм його
+        elif n in cache:
+            return cache[n]
+        
+        # рекурсивне обчислення якщо значення не в кеші
+        cache[n] = fibonacci(n - 1) + fibonacci(n - 2)
+        return cache[n]
+
+    return fibonacci
+
+# отримання функції fibonacci
+fib = caching_fibonacci()
+
+# використовуємо функцію fibonacci для обчислення чисел Фібоначчі
+print(fib(10))
+print(fib(15))
