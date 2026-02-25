@@ -1,0 +1,39 @@
+# імпорт модуля typing і діставання callable 
+
+from typing import Callable
+
+
+
+# cтворення функції для генерації дійсних чисел def generator_numbers(text: str)
+
+def generator_numbers(text: str):
+
+    # розділ тексту на частини пробілами
+    words = text.split()
+    
+    for word in words:
+        try:
+            # перетворення слова на число
+            num = float(word)
+            
+            # перевірка чи має число два знаки після десяткової крапки
+            if len(word.split('.')[-1]) == 2:
+                yield num
+        except ValueError:
+            # якщо не получилось перетворити на число то пропускаєм
+            continue
+
+# функція для обчислення загальної суми за допомогою генератора
+
+def sum_profit(text: str, func: Callable):
+    # підсумування всіх чисел отримані через генератор
+    return sum(func(text))
+
+
+text = "Загальний дохід працівника складається з декількох частин: 1000.01 як основний дохід, доповнений додатковими надходженнями 27.45 і 324.00 доларів."
+
+# total_income підсумовує всі дійсні числа з тексту за допомогою generator_numbers
+total_income = sum_profit(text, generator_numbers)
+
+# виклик коду
+print(f"Загальний дохід: {total_income}")
